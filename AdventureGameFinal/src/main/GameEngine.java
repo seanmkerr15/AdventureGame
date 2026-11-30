@@ -96,14 +96,6 @@ public class GameEngine {
 		}
 		return s;
 	}
-	
-	private void MovePlayer(int newpos) {
-		if (newpos == -1) {
-			System.out.println("There is no exit in that direction");
-		}
-		else {
-			//set new location
-		}
-	}
+
 	
 }//end main

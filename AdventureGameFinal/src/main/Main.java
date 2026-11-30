@@ -14,7 +14,6 @@ public class Main {
 		System.out.println("Welcome to my Adventure Game!\n You are in " + Rooms.ROOM0);
 		
 		
-		
 		in = new BufferedReader(new InputStreamReader(System.in));
 		do {
 			//creates a loop that reads user input

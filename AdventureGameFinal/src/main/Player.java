@@ -19,8 +19,8 @@ public class Player {
 	}
 
 
-	public void setLocation(Room location) {
-		this.location = location;
+	public void setLocation(Room newpos) {
+		this.location = newpos;
 	}
 
 
@@ -33,6 +33,16 @@ public class Player {
 	public String getaDescription() {
 		return aDescription;
 	}
+	
+	private void MovePlayer(Rooms newpos) {
+		if(newpos == Rooms.NOEXIT) {
+			System.out.println("There is no exit in that direction.");
+		}
+		else {
+			setLocation(newpos);
+		}
+	}
+
 
 	
 	
