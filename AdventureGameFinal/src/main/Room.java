@@ -7,9 +7,9 @@ import java.util.Map.Entry;
 public class Room {
 
 
-	private static String name;
-	private static String description;
-	public static Rooms n, s, w, e;
+	private String name;
+	private String description;
+	public Rooms n, s, w, e;
 	
 
 	public  Room(String aName, String aDescription, Rooms aN, Rooms aS, Rooms aW, Rooms aE) {
@@ -21,36 +21,36 @@ public class Room {
 		e = aE;
 	}
 
-	public static Rooms getN() {
+	public Rooms getN() {
 		return n;
 	}
 
-	public static void setN(Rooms n) {
-		Room.n = n;
+	public void setN(Rooms n) {
+		this.n = n;
 	}
 
-	public static Rooms getS() {
+	public Rooms getS() {
 		return s;
 	}
 
-	public static void setS(Rooms s) {
-		Room.s = s;
+	public void setS(Rooms s) {
+		this.s = s;
 	}
 
-	public static Rooms getW() {
+	public Rooms getW() {
 		return w;
 	}
 
-	public static void setW(Rooms w) {
-		Room.w = w;
+	public void setW(Rooms w) {
+		this.w = w;
 	}
 
-	public static Rooms getE() {
+	public Rooms getE() {
 		return e;
 	}
 
-	public static void setE(Rooms e) {
-		Room.e = e;
+	public void setE(Rooms e) {
+		this.e = e;
 	}
 
 	public String getDescription() {

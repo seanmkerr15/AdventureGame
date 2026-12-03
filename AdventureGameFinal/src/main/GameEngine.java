@@ -7,7 +7,10 @@ import java.util.List;
 
 public class GameEngine {
 	
-	public static List<String> wordList(String input) {
+	private Map gameMap = new Map();
+	private Player player = gameMap.getPlayer();
+	
+	public List<String> wordList(String input) {
 		//breaks down words or sentences that contain delimiter and throws away the delimiter
 		//Where to split the string 
 		String delims = "[ \t,.:;?!\"']+";
@@ -20,7 +23,8 @@ public class GameEngine {
 		return strList;
 	}
 	
-	public static void parseCommand(List<String>wordList) {
+	public void parseCommand(List<String>wordList) {
+		
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
@@ -36,23 +40,19 @@ public class GameEngine {
 				switch (verb) {
 				case "n":
 				case "north":
-					System.out.println("n");
-					//MovePlayer(Player.);
+					MovePlayer((player.getLocation().getN()));
 					break;
 				case "s":
 				case "south":
-					System.out.println("s");
-					///MovePlayer(//FIXME);
+					MovePlayer((player.getLocation().getS()));
 					break;
 				case "w":
 				case "west":
-					System.out.println("w");
-					MovePlayer(Room.getW());
+					MovePlayer((player.getLocation().getW()));
 					break;
 				case "e":
 				case "east":
-					System.out.println("e");
-					//MovePlayer(//FIXME);
+					MovePlayer((player.getLocation().getE()));
 					break;
 				default:
 					System.out.println(verb + " not understood");
@@ -81,7 +81,7 @@ public class GameEngine {
 		}
 	}
 
-	public static String runCommand(String inputStr) {
+	public String runCommand(String inputStr) {
 		List<String> wl;
 		String s = "ok";
 		//trims and set string to lower case
@@ -101,12 +101,12 @@ public class GameEngine {
 		return s;
 	}
 	
-	private static void MovePlayer(Rooms newpos) {
+	private void MovePlayer(Rooms newpos) {
 		if(newpos == Rooms.NOEXIT) {
 			System.out.println("There is no exit in that direction.");
 		}
 		else {
-			Player.setLocation(Map.roomAt(newpos));
+			player.setLocation(gameMap.roomAt(newpos));
 			System.out.println("You are now in " + newpos);
 		}
 	}
