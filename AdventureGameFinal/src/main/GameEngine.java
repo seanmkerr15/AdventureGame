@@ -36,19 +36,23 @@ public class GameEngine {
 				switch (verb) {
 				case "n":
 				case "north":
-					MovePlayer(player.Location.N);
+					System.out.println("n");
+					//MovePlayer(Player.);
 					break;
 				case "s":
 				case "south":
-					MovePlayer(player.Location.S);
+					System.out.println("s");
+					///MovePlayer(//FIXME);
 					break;
 				case "w":
 				case "west":
-					MovePlayer(Player.Location.S);
+					System.out.println("w");
+					MovePlayer(Room.getW());
 					break;
 				case "e":
 				case "east":
-					MovePlayer(Player.Location.S);
+					System.out.println("e");
+					//MovePlayer(//FIXME);
 					break;
 				default:
 					System.out.println(verb + " not understood");
@@ -61,7 +65,7 @@ public class GameEngine {
 		}
 		
 		//if it exceeds more than 2 words then it'll display an 'error' message
-		if (wordList.size() !=2) {
+		else if (wordList.size() !=2) {
 			System.out.println("Only 2 word commands are allowed!");
 		} else {
 			//grabs first and then second word
@@ -95,6 +99,16 @@ public class GameEngine {
 			}
 		}
 		return s;
+	}
+	
+	private static void MovePlayer(Rooms newpos) {
+		if(newpos == Rooms.NOEXIT) {
+			System.out.println("There is no exit in that direction.");
+		}
+		else {
+			Player.setLocation(Map.roomAt(newpos));
+			System.out.println("You are now in " + newpos);
+		}
 	}
 
 	
