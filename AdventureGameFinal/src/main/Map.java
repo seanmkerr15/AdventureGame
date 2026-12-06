@@ -32,10 +32,10 @@ public class Map {
 		//attains value using a key
 		for (Entry<Rooms, Room> m : map.entrySet()) {
 			System.out.println(m.getKey() + " : " + m.getValue().getDescription());
+			//how do I print out exits?? FIXME
 		}
 		player = new Player("You", "The Player", room0);
-
-		//CREATE A METHOD THAT CHANGES ROOMS.
+   
 	}
 	
 	//returns current rooms id

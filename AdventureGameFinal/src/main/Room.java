@@ -6,7 +6,7 @@ import java.util.Map.Entry;
 
 public class Room {
 
-
+	private Rooms id;
 	private String name;
 	private String description;
 	public Rooms n, s, w, e;
@@ -56,6 +56,7 @@ public class Room {
 	public String getDescription() {
 		return description;
 	}
+	
 	
 
 

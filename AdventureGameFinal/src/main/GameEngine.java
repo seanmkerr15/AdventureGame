@@ -7,6 +7,8 @@ import java.util.List;
 
 public class GameEngine {
 	
+	private Rooms currentRoom = Rooms.ROOM0;
+	
 	private Map gameMap = new Map();
 	private Player player = gameMap.getPlayer();
 	
@@ -28,7 +30,7 @@ public class GameEngine {
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
-		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east")); //enter more words
+		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("key")); //enter more words
 		
 		verb = wordList.get(0);
@@ -54,10 +56,12 @@ public class GameEngine {
 				case "east":
 					MovePlayer((player.getLocation().getE()));
 					break;
+				case "look":
+					look();
+					break;
 				default:
 					System.out.println(verb + " not understood");
 				break;
-					
 				
 				}
 			}
@@ -108,7 +112,12 @@ public class GameEngine {
 		else {
 			player.setLocation(gameMap.roomAt(newpos));
 			System.out.println("You are now in " + newpos);
+			currentRoom = newpos;
 		}
+	}
+	//Easy access to display current room and description. 
+	public void look() {
+		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
 	}
 
 	

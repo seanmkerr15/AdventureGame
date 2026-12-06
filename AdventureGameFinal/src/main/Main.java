@@ -12,7 +12,9 @@ public class Main {
 		String output;
 		
 		System.out.println("Welcome to my Adventure Game!\n You are in " + Rooms.ROOM0);
+		
 		GameEngine engine = new GameEngine();
+		engine.look();
 		
 		in = new BufferedReader(new InputStreamReader(System.in));
 		do {
