@@ -1,6 +1,8 @@
 package main;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.Map.Entry;
 
 public class Map {
@@ -15,6 +17,9 @@ public class Map {
 	//create hashmaps with descriptions
 	//FIX THE ROOMS
 	public Map() {
+		
+		LinkedList room1List = new LinkedList();
+		
 		//move this to CSV file
 		room0 = new Room("Room1", "A Room1", Rooms.NOEXIT, Rooms.ROOM2, Rooms.NOEXIT, Rooms.ROOM1); //????? ARRAY???
 		room1 = new Room("Room2", "A Room2", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.ROOM0, Rooms.NOEXIT);
