@@ -39,10 +39,10 @@ public class Map {
 		doorItems.prepend(new Treasure("Crowbar", "There is a crowbar resting beside the door", 1));
 		
 		//move this to CSV file
-		room0 = new Room("Bedroom", "A Room1", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
-		room1 = new Room("Hallway", "A Room2", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
-		room2 = new Room("Kitchen", "A Room3", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
-		room3 =new Room("Door", "A Room4", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, doorItems);
+		room0 = new Room("Bedroom", "A wooden room with a shabby carpet. There is a door south of you.", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
+		room1 = new Room("Hallway", "A long stretch of walk that has tiles along the floor and wooden walls. There is light west of you.", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
+		room2 = new Room("Kitchen", "Bright fluorescent lights illuminate the carpet floors and wooden countertops. There is a Door South of you", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
+		room3 =new Room("Door", "A metal door that was installed wrong as the keyhole faces you.", Rooms.Kitchen, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.NOEXIT, doorItems);
 
 		//enter hashmaps into map.
 		//FIX THE ROOMS

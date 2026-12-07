@@ -31,7 +31,7 @@ public class GameEngine {
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
 		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look")); //enter more words
-		List<String> objects = new ArrayList<>(Arrays.asList("key")); //enter more words
+		List<String> objects = new ArrayList<>(Arrays.asList("key", "sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole")); //enter more words
 		
 		verb = wordList.get(0);
 		if(wordList.size() == 1) {
@@ -87,7 +87,7 @@ public class GameEngine {
 
 	public String runCommand(String inputStr) {
 		List<String> wl;
-		String s = "ok";
+		String s = "\nok";
 		//trims and set string to lower case
 		String lowStr = inputStr.trim().toLowerCase();
 		
@@ -118,7 +118,7 @@ public class GameEngine {
 	//Easy access to display current room and description. 
 	public void look() {
 		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
-		//FIXME System.out.println("You see: " + player.getLocation().getItems());
+		player.getLocation().getItems().list();
 		
 	}
 
