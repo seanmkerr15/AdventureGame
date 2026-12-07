@@ -11,7 +11,7 @@ public class Main {
 		String input;
 		String output;
 		
-		System.out.println("Welcome to my Adventure Game!\n You are in " + Rooms.ROOM0);
+		System.out.println("Welcome to my Adventure Game!\n You are in " + Rooms.Bedroom);
 		
 		GameEngine engine = new GameEngine();
 		engine.look();

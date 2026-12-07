@@ -21,17 +21,17 @@ public class Map {
 		LinkedList room1List = new LinkedList();
 		
 		//move this to CSV file
-		room0 = new Room("Room1", "A Room1", Rooms.NOEXIT, Rooms.ROOM2, Rooms.NOEXIT, Rooms.ROOM1); //????? ARRAY???
-		room1 = new Room("Room2", "A Room2", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.ROOM0, Rooms.NOEXIT);
-		room2 = new Room("Room3", "A Room3", Rooms.ROOM0, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.ROOM3);
-		room3 =new Room("Room4", "A Room4", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.ROOM2, Rooms.NOEXIT);
+		room0 = new Room("Bedroom", "A Room1", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT); //????? ARRAY???
+		room1 = new Room("Hallway", "A Room2", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT);
+		room2 = new Room("Kitchen", "A Room3", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway);
+		room3 =new Room("Car", "A Room4", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT);
 
 		//enter hashmaps into map.
 		//FIX THE ROOMS
-		map.put(Rooms.ROOM0, room0);
-		map.put(Rooms.ROOM1, room1);
-		map.put(Rooms.ROOM2, room2);
-		map.put(Rooms.ROOM3, room3);
+		map.put(Rooms.Bedroom, room0);
+		map.put(Rooms.Hallway, room1);
+		map.put(Rooms.Kitchen, room2);
+		map.put(Rooms.Door, room3);
 
 
 		//attains value using a key

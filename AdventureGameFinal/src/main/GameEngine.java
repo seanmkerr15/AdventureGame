@@ -7,7 +7,7 @@ import java.util.List;
 
 public class GameEngine {
 	
-	private Rooms currentRoom = Rooms.ROOM0;
+	private Rooms currentRoom = Rooms.Bedroom;
 	
 	private Map gameMap = new Map();
 	private Player player = gameMap.getPlayer();
