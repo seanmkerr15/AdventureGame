@@ -17,14 +17,32 @@ public class Map {
 	//create hashmaps with descriptions
 	//FIX THE ROOMS
 	public Map() {
+		//KEY DOES NOT WORK ON KEYHOLE(INTENTIONAL)
+		//ONLY CARRY TWO ITEMS
+		//CHECK IF PLAYER IS IN BEDROOM TO USE CROWBAR ON WINDOW.
 		
-		LinkedList room1List = new LinkedList();
+		Inventory bedroomItems = new Inventory();
+		bedroomItems.prepend(new Treasure("Sandwich", "An old sandwich, wrapped in a dozen layers of saran wrap.", 1));
+		bedroomItems.prepend(new Treasure("Nightstand", "The nightstand is open, there is nothing in it", 1, false));
+		bedroomItems.prepend(new Treasure("Window", "The window is boarded with nails that extend deep within the studs", 1, false));
+		
+		Inventory hallwayItems = new Inventory();
+		hallwayItems.prepend(new Treasure("Painting", "A painting of the hallway painted with geometric abstraction." , 1, false));
+		
+		Inventory kitchenItems = new Inventory();
+		kitchenItems.prepend(new Treasure("Apple", "A suspiciously ripe apple", 1));
+		kitchenItems.prepend(new Treasure("Knife", "The blade had sunk into the counter", 1, false));
+		kitchenItems.prepend(new Treasure("Keys", "There are keys, just sitting there?", 1));
+		
+		Inventory doorItems = new Inventory();
+		doorItems.prepend(new Treasure("keyhole", "A place to insert a key", 1));
+		doorItems.prepend(new Treasure("Crowbar", "There is a crowbar resting beside the door", 1));
 		
 		//move this to CSV file
-		room0 = new Room("Bedroom", "A Room1", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT); //????? ARRAY???
-		room1 = new Room("Hallway", "A Room2", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT);
-		room2 = new Room("Kitchen", "A Room3", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway);
-		room3 =new Room("Car", "A Room4", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT);
+		room0 = new Room("Bedroom", "A Room1", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
+		room1 = new Room("Hallway", "A Room2", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
+		room2 = new Room("Kitchen", "A Room3", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
+		room3 =new Room("Door", "A Room4", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, doorItems);
 
 		//enter hashmaps into map.
 		//FIX THE ROOMS

@@ -111,13 +111,15 @@ public class GameEngine {
 		}
 		else {
 			player.setLocation(gameMap.roomAt(newpos));
-			System.out.println("You are now in " + newpos);
 			currentRoom = newpos;
+			look();
 		}
 	}
 	//Easy access to display current room and description. 
 	public void look() {
 		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
+		//FIXME System.out.println("You see: " + player.getLocation().getItems());
+		
 	}
 
 	

@@ -40,7 +40,7 @@ public class Inventory {
 	public void list() {
 		Node currentNode = head;
 		while (currentNode != null) {
-			System.out.println(currentNode.data.getName() + ": "  + currentNode.data.getDescription() + ", ");
+			System.out.println("\n" + currentNode.data.getName() + ": "  + currentNode.data.getDescription() + ", ");
 			currentNode = currentNode.next;
 		}
 	}
