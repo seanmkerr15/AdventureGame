@@ -11,6 +11,9 @@ public class GameEngine {
 
 	private Map gameMap = new Map();
 	private Player player = gameMap.getPlayer();
+	
+	Inventory inventory = new Inventory();
+	Inventory playerInventory = new Inventory();
 
 	public List<String> wordList(String input) {
 		//breaks down words or sentences that contain delimiter and throws away the delimiter
@@ -30,7 +33,7 @@ public class GameEngine {
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
-		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look")); //enter more words
+		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("key", "sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole")); //enter more words
 
 		verb = wordList.get(0);
@@ -82,6 +85,24 @@ public class GameEngine {
 			if (!objects.contains(noun)) {
 				System.out.println(noun + " is not a known noun!");
 			}
+			else {
+				switch (verb) {
+				case "take":
+					System.out.println("You are taking this object: " + noun);
+					takeOb(noun);
+					//Call takeOb method
+					break;
+				case "drop":
+					System.out.println("You are dropping this object: " + noun); //Call dropOb method
+					break;
+				case "use":
+					System.out.println("You are using this object: " + noun); //Call useOb method
+					break;
+				default:
+					System.out.println("How did you get past all my previous checks?");
+					break;
+				}
+			}
 
 		}
 	}
@@ -122,6 +143,13 @@ public class GameEngine {
 		//AI helped me here.
 		player.getLocation().getItems().list();
 
+	}
+	
+	public void takeOb(String obName) {	
+		//Need to check if object is in same room as player location. Need to iterate through the things inside a room to find the name of the object.
+		//Need to change CanTake of treasure to false.
+		//Need to add it to a player inventory.
+		
 	}
 
 
