@@ -21,6 +21,7 @@ public class Map {
 		//ONLY CARRY TWO ITEMS
 		//CHECK IF PLAYER IS IN BEDROOM TO USE CROWBAR ON WINDOW.
 		
+		//AI Helped me here
 		Inventory bedroomItems = new Inventory();
 		bedroomItems.prepend(new Treasure("Sandwich", "An old sandwich, wrapped in a dozen layers of saran wrap.", 1));
 		bedroomItems.prepend(new Treasure("Nightstand", "The nightstand is open, there is nothing in it", 1, false));

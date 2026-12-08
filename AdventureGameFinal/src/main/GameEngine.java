@@ -42,6 +42,7 @@ public class GameEngine {
 				switch (verb) {
 				case "n":
 				case "north":
+					//AI helped me here.
 					MovePlayer((player.getLocation().getN()));
 					break;
 				case "s":
@@ -118,6 +119,7 @@ public class GameEngine {
 	//Easy access to display current room and description. 
 	public void look() {
 		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
+		//AI helped me here.
 		player.getLocation().getItems().list();
 		
 	}
