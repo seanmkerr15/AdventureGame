@@ -82,7 +82,7 @@ public class GameEngine {
 			if(!commands.contains(verb)) {
 				System.out.println(verb + " is not a known verb!");
 			}
-			if (!objects.contains(noun)) {
+			else if (!objects.contains(noun)) {
 				System.out.println(noun + " is not a known noun!");
 			}
 			else {
