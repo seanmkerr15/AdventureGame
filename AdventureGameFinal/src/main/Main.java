@@ -10,13 +10,13 @@ public class Main {
 		BufferedReader in;
 		String input;
 		String output;
-		
+
 		System.out.println("Welcome to my Adventure Game!\n You are in " + Rooms.Bedroom);
-		
+
 		//AI helped me here
 		GameEngine engine = new GameEngine();
 		engine.look();
-		
+
 		in = new BufferedReader(new InputStreamReader(System.in));
 		do {
 			//creates a loop that reads user input
@@ -27,8 +27,8 @@ public class Main {
 			System.out.println(output);
 			//quits when q is inputed
 		} while (!"q".equals(input));
-		
-		
+
+
 	}
 
 }

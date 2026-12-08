@@ -1,6 +1,7 @@
 package main;
 
 public enum Rooms {
-Bedroom, Hallway, Kitchen, Door, NOEXIT
+	//Enums help you to call on rooms.
+	Bedroom, Hallway, Kitchen, Door, NOEXIT
 
 }

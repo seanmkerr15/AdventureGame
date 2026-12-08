@@ -10,7 +10,7 @@ public class Room {
 	private String description;
 	public Rooms n, s, w, e;
 	private Inventory items;
-	
+
 
 	public  Room(String aName, String aDescription, Rooms aN, Rooms aS, Rooms aW, Rooms aE, Inventory aItem) {
 		name = aName;
@@ -21,7 +21,7 @@ public class Room {
 		e = aE;
 		this.items = aItem;
 	}
-	
+
 	public Inventory getItems() {
 		return items;
 	}
@@ -61,8 +61,8 @@ public class Room {
 	public String getDescription() {
 		return description;
 	}
-	
-	
+
+
 
 
 

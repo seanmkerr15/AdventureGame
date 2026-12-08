@@ -20,26 +20,27 @@ public class Map {
 		//KEY DOES NOT WORK ON KEYHOLE(INTENTIONAL)
 		//ONLY CARRY TWO ITEMS
 		//CHECK IF PLAYER IS IN BEDROOM TO USE CROWBAR ON WINDOW.
-		
+
 		//AI Helped me here
 		Inventory bedroomItems = new Inventory();
 		bedroomItems.prepend(new Treasure("Sandwich", "An old sandwich, wrapped in a dozen layers of saran wrap.", 1));
 		bedroomItems.prepend(new Treasure("Nightstand", "The nightstand is open, there is nothing in it", 1, false));
 		bedroomItems.prepend(new Treasure("Window", "The window is boarded with nails that extend deep within the studs", 1, false));
-		
+
 		Inventory hallwayItems = new Inventory();
 		hallwayItems.prepend(new Treasure("Painting", "A painting of the hallway painted with geometric abstraction." , 1, false));
-		
+
 		Inventory kitchenItems = new Inventory();
 		kitchenItems.prepend(new Treasure("Apple", "A suspiciously ripe apple", 1));
 		kitchenItems.prepend(new Treasure("Knife", "The blade had sunk into the counter", 1, false));
 		kitchenItems.prepend(new Treasure("Keys", "There are keys, just sitting there?", 1));
-		
+
 		Inventory doorItems = new Inventory();
 		doorItems.prepend(new Treasure("keyhole", "A place to insert a key", 1));
 		doorItems.prepend(new Treasure("Crowbar", "There is a crowbar resting beside the door", 1));
-		
+
 		//move this to CSV file
+		//All the rooms
 		room0 = new Room("Bedroom", "A wooden room with a shabby carpet. There is a door south of you.", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
 		room1 = new Room("Hallway", "A long stretch of walk that has tiles along the floor and wooden walls. There is light west of you.", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
 		room2 = new Room("Kitchen", "Bright fluorescent lights illuminate the carpet floors and wooden countertops. There is a Door South of you", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
@@ -59,9 +60,9 @@ public class Map {
 			//how do I print out exits?? FIXME
 		}
 		player = new Player("You", "The Player", room0);
-   
+
 	}
-	
+
 	//returns current rooms id
 	public Room roomAt(Rooms newpos) {
 		return map.get(newpos);

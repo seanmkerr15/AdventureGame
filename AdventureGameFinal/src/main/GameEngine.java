@@ -6,33 +6,33 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GameEngine {
-	
+
 	private Rooms currentRoom = Rooms.Bedroom;
-	
+
 	private Map gameMap = new Map();
 	private Player player = gameMap.getPlayer();
-	
+
 	public List<String> wordList(String input) {
 		//breaks down words or sentences that contain delimiter and throws away the delimiter
 		//Where to split the string 
 		String delims = "[ \t,.:;?!\"']+";
 		List<String> strList = new ArrayList<>();
 		String[] words = input.split(delims);
-		
+
 		for (String word : words) {
 			strList.add(word);
 		}
 		return strList;
 	}
-	
+
 	public void parseCommand(List<String>wordList) {
-		
+
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
 		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("key", "sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole")); //enter more words
-		
+
 		verb = wordList.get(0);
 		if(wordList.size() == 1) {
 			if(wordList.get(0).equals("take")||wordList.get(0).equals("drop")) {
@@ -62,13 +62,13 @@ public class GameEngine {
 					break;
 				default:
 					System.out.println(verb + " not understood");
-				break;
-				
+					break;
+
 				}
 			}
-			
+
 		}
-		
+
 		//if it exceeds more than 2 words then it'll display an 'error' message
 		else if (wordList.size() !=2) {
 			System.out.println("Only 2 word commands are allowed!");
@@ -82,7 +82,7 @@ public class GameEngine {
 			if (!objects.contains(noun)) {
 				System.out.println(noun + " is not a known noun!");
 			}
-			
+
 		}
 	}
 
@@ -91,7 +91,7 @@ public class GameEngine {
 		String s = "\nok";
 		//trims and set string to lower case
 		String lowStr = inputStr.trim().toLowerCase();
-		
+
 		if(!lowStr.equals("q")) {
 			//if string is not q then checks other cases
 			if(lowStr.equals("")) {
@@ -105,7 +105,7 @@ public class GameEngine {
 		}
 		return s;
 	}
-	
+
 	private void MovePlayer(Rooms newpos) {
 		if(newpos == Rooms.NOEXIT) {
 			System.out.println("There is no exit in that direction.");
@@ -121,8 +121,8 @@ public class GameEngine {
 		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
 		//AI helped me here.
 		player.getLocation().getItems().list();
-		
+
 	}
 
-	
+
 }//end main

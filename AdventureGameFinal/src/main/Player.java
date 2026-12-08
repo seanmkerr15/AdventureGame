@@ -5,13 +5,13 @@ public class Player {
 	private Room location; //Room where player is currently at
 	private String aName;
 	private String aDescription;
-	
-	
+
+
 	public Player(String aName, String aDescription, Room aRoom) {
 		this.aName = aName;
 		this.aDescription = aDescription;
 		this.location = aRoom;
-		
+
 	}
 
 
@@ -34,11 +34,11 @@ public class Player {
 	public String getaDescription() {
 		return aDescription;
 	}
-	
-	
 
 
-	
-	
+
+
+
+
 
 }
