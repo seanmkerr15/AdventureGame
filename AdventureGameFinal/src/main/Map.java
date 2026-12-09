@@ -11,6 +11,7 @@ public class Map {
 	private Room room1;
 	private Room room2;
 	private Room room3;
+	private Room room4;
 	private Player player;
 
 
@@ -24,27 +25,30 @@ public class Map {
 		//AI Helped me here
 		Inventory bedroomItems = new Inventory();
 		bedroomItems.prepend(new Treasure("Sandwich", "An old sandwich, wrapped in a dozen layers of saran wrap.", 1));
-		bedroomItems.prepend(new Treasure("Nightstand", "The nightstand is open, there is nothing in it", 1, false));
-		bedroomItems.prepend(new Treasure("Window", "The window is boarded with nails that extend deep within the studs", 1, false));
+		bedroomItems.prepend(new Treasure("Nightstand", "The nightstand is open, there is nothing in it", 0, false));
+		bedroomItems.prepend(new Treasure("Window", "The window is boarded with nails that extend deep within the studs",0, false));
 
 		Inventory hallwayItems = new Inventory();
-		hallwayItems.prepend(new Treasure("Painting", "A painting of the hallway painted with geometric abstraction." , 1, false));
+		hallwayItems.prepend(new Treasure("Painting", "A painting of the hallway painted with geometric abstraction." , 0, false));
 
 		Inventory kitchenItems = new Inventory();
 		kitchenItems.prepend(new Treasure("Apple", "A suspiciously ripe apple", 1));
-		kitchenItems.prepend(new Treasure("Knife", "The blade had sunk into the counter", 1, false));
-		kitchenItems.prepend(new Treasure("Keys", "There are keys, just sitting there?", 1));
+		kitchenItems.prepend(new Treasure("Knife", "The blade had sunk into the counter", 0, false));
+		kitchenItems.prepend(new Treasure("Key", "There is a key, just sitting there?", 0));
 
 		Inventory doorItems = new Inventory();
-		doorItems.prepend(new Treasure("keyhole", "A place to insert a key", 1));
-		doorItems.prepend(new Treasure("Crowbar", "There is a crowbar resting beside the door", 1));
+		doorItems.prepend(new Treasure("keyhole", "A place to insert a key", 0));
+		
+		Inventory storageItems = new Inventory();
+		storageItems.prepend(new Treasure("Crowbar", "There is a crowbar resting.", 0));
 
 		//move this to CSV file
 		//All the rooms
 		room0 = new Room("Bedroom", "A wooden room with a shabby carpet. There is a door south of you.", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
 		room1 = new Room("Hallway", "A long stretch of walk that has tiles along the floor and wooden walls. There is light west of you.", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
 		room2 = new Room("Kitchen", "Bright fluorescent lights illuminate the carpet floors and wooden countertops. There is a Door South of you", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
-		room3 =new Room("Door", "A metal door that was installed wrong as the keyhole faces you.", Rooms.Kitchen, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.NOEXIT, doorItems);
+		room3 = new Room("Door", "A metal door that was installed wrong as the keyhole faces you. There is a room to the east of you.", Rooms.Kitchen, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Storage, doorItems);
+		room4 = new Room("Storage", "A small carpet-filled closet with white shelving that begins from the floor and continues until they touch the roof.", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, storageItems);
 
 		//enter hashmaps into map.
 		//FIX THE ROOMS
@@ -52,6 +56,7 @@ public class Map {
 		map.put(Rooms.Hallway, room1);
 		map.put(Rooms.Kitchen, room2);
 		map.put(Rooms.Door, room3);
+		map.put(Rooms.Storage, room4);
 
 
 		//attains value using a key

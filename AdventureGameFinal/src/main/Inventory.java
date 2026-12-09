@@ -26,15 +26,15 @@ public class Inventory {
 		}
 	}
 
-	public String find(String name) {
+	public Treasure find(String name) {
 		Node currentNode = head;
 		while (currentNode != null) {
-			if (currentNode.data.getName().equals(name)) {
-				return currentNode.data.getName() + " " + currentNode.data.getDescription();
+			if (currentNode.data.getName().equalsIgnoreCase(name)) {
+				return currentNode.data;
 			}
 			currentNode = currentNode.next;
 		}
-		return "Could not find " + name;
+		return null;
 	}
 
 	public void list() {
@@ -43,6 +43,16 @@ public class Inventory {
 			System.out.println("\n" + currentNode.data.getName() + ": "  + currentNode.data.getDescription() + ", ");
 			currentNode = currentNode.next;
 		}
+	}
+	
+	public int CheckInvenSize() {
+		Node currentNode = head;
+		int count = 0;
+		while (currentNode != null) {
+			count++;
+			currentNode = currentNode.next;
+		}
+		return count;
 	}
 
 	private void removeNodeAfter(Node currentNode) {
@@ -60,7 +70,7 @@ public class Inventory {
 		Node previous = null;
 		Node current = head;
 		while(current != null) {
-			if(current.data.getName().equals(itemToRemove)) {
+			if(current.data.getName().equalsIgnoreCase(itemToRemove)) {
 				removeNodeAfter(previous);
 				return itemToRemove + " has been removed from inventory.";
 			}
