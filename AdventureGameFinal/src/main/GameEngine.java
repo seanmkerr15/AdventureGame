@@ -33,7 +33,7 @@ public class GameEngine {
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
-		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use")); //enter more words
+		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use", "map")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole", "key")); //enter more words
 
 		verb = wordList.get(0);
@@ -62,6 +62,9 @@ public class GameEngine {
 					break;
 				case "look":
 					look();
+					break;
+				case "map":
+					getMap();
 					break;
 				default:
 					System.out.println("-> " + verb + " not understood");
@@ -221,6 +224,17 @@ public class GameEngine {
 		else {
 			System.out.println("-> " + obName + " cannot be used.");
 		}
+	}
+	
+	public void getMap() {
+		System.out.println("              Bedroom");
+		System.out.println("                 |");
+		System.out.println("Kitchen-------Hallway");
+		System.out.println(" |");
+		System.out.println("Door--Storage");
+		look();
+		
+		
 	}
 
 
