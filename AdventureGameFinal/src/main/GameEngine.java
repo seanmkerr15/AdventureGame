@@ -36,7 +36,12 @@ public class GameEngine {
 		//two lists that contains command (verbs) and objects (nouns)
 		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use", "map")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole", "key")); //enter more words
-
+		
+		if (wordList.isEmpty()) {
+			System.out.println("-> You must enter a command.");
+			return;
+		}
+		
 		verb = wordList.get(0);
 		if(wordList.size() == 1) {
 			if(wordList.get(0).equals("take")||wordList.get(0).equals("drop")) {
@@ -227,7 +232,7 @@ public class GameEngine {
 			System.out.println("-> " + obName + " cannot be used.");
 		}
 	}
-	
+
 	public void getMap() {
 		System.out.println("              Bedroom");
 		System.out.println("                 |");

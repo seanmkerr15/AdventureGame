@@ -44,7 +44,7 @@ public class Inventory {
 			currentNode = currentNode.next;
 		}
 	}
-	
+
 	public int CheckInvenSize() {
 		Node currentNode = head;
 		int count = 0;
