@@ -44,11 +44,11 @@ public class Map {
 
 		//move this to CSV file
 		//All the rooms
-		room0 = new Room("Bedroom", "A wooden room with a shabby carpet. There is a door south of you.", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
-		room1 = new Room("Hallway", "A long stretch of walk that has tiles along the floor and wooden walls. There is light west of you.", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
-		room2 = new Room("Kitchen", "Bright fluorescent lights illuminate the carpet floors and wooden countertops. There is a Door South of you", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
-		room3 = new Room("Door", "A metal door that was installed wrong as the keyhole faces you. There is a room to the east of you.", Rooms.Kitchen, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Storage, doorItems);
-		room4 = new Room("Storage", "A small carpet-filled closet with white shelving that begins from the floor and continues until they touch the roof.", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, storageItems);
+		room0 = new Room("Bedroom", "A wooden room with a shabby carpet. There is a door south of you.\n Items:", Rooms.NOEXIT, Rooms.Hallway, Rooms.NOEXIT, Rooms.NOEXIT, bedroomItems); //????? ARRAY???
+		room1 = new Room("Hallway", "A long stretch of walk that has tiles along the floor and wooden walls. There is light west of you.\n Items:", Rooms.Bedroom, Rooms.NOEXIT, Rooms.Kitchen, Rooms.NOEXIT, hallwayItems);
+		room2 = new Room("Kitchen", "Bright fluorescent lights illuminate the carpet floors and wooden countertops. There is a Door South of you\n Items:", Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, Rooms.Hallway, kitchenItems);
+		room3 = new Room("Door", "A metal door that was installed wrong as the keyhole faces you. There is a room to the east of you.\n Items:", Rooms.Kitchen, Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Storage, doorItems);
+		room4 = new Room("Storage", "A small carpet-filled closet with white shelving that begins from the floor and continues until they touch the roof.\n Items:", Rooms.NOEXIT, Rooms.NOEXIT, Rooms.Door, Rooms.NOEXIT, storageItems);
 
 		//enter hashmaps into map.
 		//FIX THE ROOMS
@@ -60,10 +60,10 @@ public class Map {
 
 
 		//attains value using a key
-		for (Entry<Rooms, Room> m : map.entrySet()) {
+		/*for (Entry<Rooms, Room> m : map.entrySet()) {
 			System.out.println(m.getKey() + " : " + m.getValue().getDescription());
-			//how do I print out exits?? FIXME
-		}
+			
+		} */
 		player = new Player("You", "The Player", room0);
 
 	}

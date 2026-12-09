@@ -39,7 +39,7 @@ public class GameEngine {
 		verb = wordList.get(0);
 		if(wordList.size() == 1) {
 			if(wordList.get(0).equals("take")||wordList.get(0).equals("drop")) {
-				System.out.println(wordList.get(0) + " must be a two word command!");
+				System.out.println("-> " + wordList.get(0) + " must be a two word command!");
 			}
 			else {
 				switch (verb) {
@@ -64,7 +64,7 @@ public class GameEngine {
 					look();
 					break;
 				default:
-					System.out.println(verb + " not understood");
+					System.out.println("-> " + verb + " not understood");
 					break;
 
 				}
@@ -74,16 +74,16 @@ public class GameEngine {
 
 		//if it exceeds more than 2 words then it'll display an 'error' message
 		else if (wordList.size() !=2) {
-			System.out.println("Only 2 word commands are allowed!");
+			System.out.println("-> Only 2 word commands are allowed!");
 		} else {
 			//grabs first and then second word
 			noun = wordList.get(1);
 			//uses contains function to check if these words are familiar
 			if(!commands.contains(verb)) {
-				System.out.println(verb + " is not a known verb!");
+				System.out.println("-> " + verb + " is not a known verb!");
 			}
 			else if (!objects.contains(noun)) {
-				System.out.println(noun + " is not a known noun!");
+				System.out.println("-> " + noun + " is not a known noun!");
 			}
 			else {
 				switch (verb) {
@@ -97,7 +97,7 @@ public class GameEngine {
 					useOb(noun);
 					break;
 				default:
-					System.out.println("How did you get past all my previous checks?");
+					System.out.println("-> How did you get past all my previous checks?");
 					break;
 				}
 			}
@@ -107,14 +107,13 @@ public class GameEngine {
 
 	public String runCommand(String inputStr) {
 		List<String> wl;
-		String s = "\nok";
 		//trims and set string to lower case
 		String lowStr = inputStr.trim().toLowerCase();
-
+		String s = "";
 		if(!lowStr.equals("q")) {
 			//if string is not q then checks other cases
 			if(lowStr.equals("")) {
-				s = "You must enter a command";
+				System.out.println("-> You must enter a command"); 
 			} else {
 				//the code will run if neither of the above are true
 				wl = wordList(lowStr);
@@ -127,7 +126,7 @@ public class GameEngine {
 
 	private void MovePlayer(Rooms newpos) {
 		if(newpos == Rooms.NOEXIT) {
-			System.out.println("There is no exit in that direction.");
+			System.out.println("-> There is no exit in that direction.");
 		}
 		else {
 			player.setLocation(gameMap.roomAt(newpos));
@@ -137,7 +136,7 @@ public class GameEngine {
 	}
 	//Easy access to display current room and description. 
 	public void look() {
-		System.out.println("\n You are in " + currentRoom + ": " + player.getLocation().getDescription());
+		System.out.println("\n-> You are in " + currentRoom + ": " + player.getLocation().getDescription());
 		//AI helped me here.
 		player.getLocation().getItems().list();
 
@@ -147,17 +146,17 @@ public class GameEngine {
 		//method performs checks to see if item can be picked up and then removes it from room then adds to playerInventory.
 		Treasure item = player.getLocation().getItems().find(obName);
 		if (item == null) {
-			System.out.println(obName + " isn't in this room.");
+			System.out.println("-> " + obName + " isn't in this room.");
 			return;
 		}
 		//checks if item is takeable
 		if(!item.getCanTake()) {
-			System.out.println("The " + obName + " cannot be picked up.");
+			System.out.println("-> The " + obName + " cannot be picked up.");
 			return;
 		}
 		//if playerInventory is more than 2 items then they're inventory is full.
 		if (playerInventory.CheckInvenSize() >= 2) {
-			System.out.println("Your inventory is full");
+			System.out.println("-> Your inventory is full");
 			return;
 		}
 		else {
@@ -167,61 +166,62 @@ public class GameEngine {
 			}
 			player.getLocation().getItems().remove(obName);
 			playerInventory.prepend(item);
-			System.out.println("You have picked up " + obName + ".");
+			System.out.println("-> You have picked up " + obName + ".");
 		}
 
 	}
-	
+
 	public void dropOb(String obName) {
 		Treasure item = playerInventory.find(obName);
-		
+
 		//if method returns null then they do not posses object
 		if (item == null) {
-			System.out.println("You are not carrying " + obName + ".");
+			System.out.println("-> You are not carrying " + obName + ".");
 			return;
 		}
 		else {
 			//puts object in current location and removes from inventory.
 			playerInventory.remove(obName);
 			player.getLocation().getItems().prepend(item);
-			System.out.println("You have dropped " + obName + ".");
+			System.out.println("-> You have dropped " + obName + ".");
 		}
 	}
-	
+
 	public void useOb(String obName) {
 		Treasure item = playerInventory.find(obName);
-		
+
 		if (item == null) {
-			System.out.println("You are not carrying " + obName + ".");
+			System.out.println("-> You are not carrying " + obName + ".");
 			return;
 		}
-		
+
 		if (item.getValue() == 1) {
 			playerInventory.remove(obName);
-			System.out.println("You have ate " + obName + ". You feel as if you may regret it within a few hours.");
+			System.out.println("-> You have ate " + obName + ". You feel as if you may regret it within a few hours.");
 			return;
 		}
-		
+
 		if (item.getName().equalsIgnoreCase("crowbar") && currentRoom == Rooms.Bedroom) {
-			System.out.println("You pry the nails out of the window with the crowbar. After the boards fall to the ground you attempt to open the window.");
-			System.out.println("The window refuses to open so you break the glass and attempt to clear glass from the window as best as you can.");
-			System.out.println("You eventually climb out the window, cutting yourself in the process anyway. You escape into the forest leaving a faint trail of blood behind.");
-			System.out.println("\n Thank you for playing my game.");
+			System.out.println("-> You pry the nails out of the window with the crowbar. After the boards fall to the ground you attempt to open the window.");
+			System.out.println("->The window refuses to open so you break the glass and attempt to clear glass from the window as best as you can.");
+			System.out.println("-> You eventually climb out the window, cutting yourself in the process anyway. You escape into the forest leaving a faint trail of blood behind.");
+			System.out.println("\n-> Thank you for playing my game.");
 			return;
 		}
-		
+
+
+		if(item.getName().equalsIgnoreCase("key") && playerInventory.find("keyhole") != null) {
+			System.out.println("-> The key does not fit.");
+			return;
+		}
 		if(item.getName().equalsIgnoreCase("key") && currentRoom == Rooms.Door) {
-			System.out.println("The key does not fit. The keyhole falls to the floor, seemingly poorly glued onto the door.");
+			System.out.println("-> The key does not fit. The keyhole falls to the floor, seemingly poorly glued onto the door.");
 			return;
-			}
-		 if(item.getName().equalsIgnoreCase("key") && playerInventory.find("keyhole") != null) {
-			System.out.println("The key does not fit.");
-			return;
-		 }
+		}
 		else {
-			System.out.println(obName + " cannot be used.");
+			System.out.println("-> " + obName + " cannot be used.");
 		}
-		}
+	}
 
 
 
