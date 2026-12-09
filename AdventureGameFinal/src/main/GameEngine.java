@@ -7,6 +7,7 @@ import java.util.List;
 
 public class GameEngine {
 
+	private boolean win = false;
 	private Rooms currentRoom = Rooms.Bedroom;
 
 	private Map gameMap = new Map();
@@ -205,6 +206,7 @@ public class GameEngine {
 		}
 
 		if (item.getName().equalsIgnoreCase("crowbar") && currentRoom == Rooms.Bedroom) {
+			setWin(true);
 			System.out.println("-> You pry the nails out of the window with the crowbar. After the boards fall to the ground you attempt to open the window.");
 			System.out.println("->The window refuses to open so you break the glass and attempt to clear glass from the window as best as you can.");
 			System.out.println("-> You eventually climb out the window, cutting yourself in the process anyway. You escape into the forest leaving a faint trail of blood behind.");
@@ -233,8 +235,12 @@ public class GameEngine {
 		System.out.println(" |");
 		System.out.println("Door--Storage");
 		look();
-		
-		
+	}
+	public void setWin(boolean input) {
+		win = input;
+	}
+	public boolean getWin() {
+		return win;
 	}
 
 

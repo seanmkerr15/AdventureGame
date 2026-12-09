@@ -29,7 +29,7 @@ public class Main {
 			output = engine.runCommand(input);
 			System.out.println(output);
 			//quits when q is inputed
-		} while (!"q".equals(input));
+		} while (!"q".equals(input) && !engine.getWin());
 
 
 	}
