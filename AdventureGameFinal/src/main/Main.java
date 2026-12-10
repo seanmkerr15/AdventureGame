@@ -14,7 +14,7 @@ public class Main {
 
 		System.out.println("-> Welcome to my Adventure Game!");
 		System.out.println("-> You may move north, south, west, or east. You could also just use the first letter of each.");
-		System.out.println("-> You have commands such as: 'look', 'use', 'take', 'drop', and 'map' if you get lost.");
+		System.out.println("-> You have commands such as: 'look', 'use', 'take', 'drop', 'inventory', and 'map' if you get lost.");
 
 		//AI helped me here
 		GameEngine engine = new GameEngine();

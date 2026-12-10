@@ -34,7 +34,7 @@ public class GameEngine {
 		String verb;
 		String noun;
 		//two lists that contains command (verbs) and objects (nouns)
-		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use", "map")); //enter more words
+		List<String> commands = new ArrayList<>(Arrays.asList("take", "drop", "n", "north", "south", "s", "w", "west", "e", "east", "look", "use", "map", "inventory")); //enter more words
 		List<String> objects = new ArrayList<>(Arrays.asList("sandwich", "window", "nightstand", "painting", "knife", "apple", "crowbar", "keyhole", "key")); //enter more words
 		
 		if (wordList.isEmpty()) {
@@ -71,6 +71,9 @@ public class GameEngine {
 					break;
 				case "map":
 					getMap();
+					break;
+				case "inventory":
+					getInventory();
 					break;
 				default:
 					System.out.println("-> " + verb + " not understood");
@@ -246,6 +249,16 @@ public class GameEngine {
 	}
 	public boolean getWin() {
 		return win;
+	}
+	
+	//Ai helped me.
+	public void getInventory() {
+		if (playerInventory.CheckInvenSize() == 0) {
+			System.out.println("Your inventory is empty.");
+			return;
+		}
+		System.out.println("You are carrying:");
+		playerInventory.list();
 	}
 
 
