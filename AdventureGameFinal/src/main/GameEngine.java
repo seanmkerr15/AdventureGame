@@ -254,7 +254,7 @@ public class GameEngine {
 	//Ai helped me.
 	public void getInventory() {
 		if (playerInventory.CheckInvenSize() == 0) {
-			System.out.println("Your inventory is empty.");
+			System.out.println("-> Your inventory is empty.");
 			return;
 		}
 		System.out.println("You are carrying:");
